@@ -11,3 +11,5 @@ Due to the lack of a kext signing certificate (see [issue #6](https://github.com
 * Objective-See [BlockBlock](https://objective-see.com/products/blockblock.html) 0.9.9.1, 0.9.9.3, on 10.11 El Capitan  
   🍋 significantly higher audit event drop rate when using file monitoring  
   🍎 fsevents warnings that BlockBlock is not keeping up with filesystem events, suspecting issues in the way BlockBlock accesses `/dev/fsevents` directly
+
+In addition, the kext has been successfully tested with many regular (i.e. no kernel code) browsers, office applications, photo/audio/video editing, cloud sync, gaming etc. without any issues.
