@@ -7,7 +7,8 @@ comments in JavaScript syntax.
 ```JavaScript
 {
   // Version of the event schema, equivalent to LOGEVT_VERSION in logevt.h.
-  // Incremented with every release that modifies the schema in any way.
+  // Incremented with every release that modifies the schema in any way,
+  // for any eventcode.
   "version":5,
   // Timestamp of the event (not the logging) in ISO 8601 with subseconds.
   // Depending on agent workload, logging of the event may be delayed.
@@ -343,7 +344,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     // Except for uid -1, the uid is always unsigned.
     // Absent if file stat could not be acquired.
     "uid":501,
-    "uname":"daniel",
+    "uname":"jdoe",
     // File group gid and resolved group name.
     // Except for gid -1, the gid is always unsigned.
     // Absent if file stat could not be acquired.
@@ -403,7 +404,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     "path":"/path/to/script.sh",
     "mode":"0100755",
     "uid":501,
-    "uname":"daniel",
+    "uname":"jdoe",
     "gid":20,
     "gname":"staff",
     "size":31337,
@@ -439,6 +440,12 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     "rgname":"staff",
     // SID reported by audit(4).
     "sid":100007,
+    // TTY device the process is associated with.
+    // Absent if none or /dev/null.
+    "dev":"/dev/console",
+    // Source IPv4 or IPv6 address the TTY is connected to.
+    // Absent if none.
+    "addr":"192.0.2.23",
     // Timestamp when the process was created by its parent.
     // Absent if unknown.
     "fork_time":"2018-07-24T12:35:48.549000000Z",
@@ -512,7 +519,98 @@ using the `task_for_pid` Mach API or the `ptrace(2)` syscall,
 regardless of whether the access results in code injection or
 other manipulation of the executable state, or not.
 
-tbd
+```JavaScript
+{
+  "version":5,
+  "time":"2018-07-21T12:55:33.482000000Z",
+  "eventcode":3,
+  // Method of interprocess access: "task_for_pid" or "ptrace"
+  "method":"task_for_pid",
+  // The process that was accessed by the subject process.
+  // Same fields as eventcode 2 subject, see above.
+  "object":{
+    "pid":13074,
+    "auid":501,
+    "auname":"jdoe",
+    "euid":501,
+    "euname":"jdoe",
+    "egid":20,
+    "egname":"staff",
+    "ruid":501,
+    "runame":"jdoe",
+    "rgid":20,
+    "rgname":"staff",
+    "sid":100007,
+    "fork_time":"2018-07-21T08:55:17.925000000Z",
+    "image":{
+      "exec_time":"2018-07-21T08:55:17.925000000Z",
+      "exec_pid":13074,
+      "path":"/Applications/Firefox.app/Contents/MacOS/plugin-container.app/Contents/MacOS/plugin-container",
+      "sha256":"6cf2390401f8c4008c9bf8b56f46fc07aa16eb5266c0599a98158656308473e0",
+      "ident":"org.mozilla.plugincontainer",
+      "teamid":"43AQ936H96"
+    },
+    "ancestors":[
+      {
+        "exec_time":"2018-07-21T07:41:33.661000000Z",
+        "exec_pid":12270,
+        "path":"/Applications/Firefox.app/Contents/MacOS/firefox",
+        "sha256":"a02d4910bfac91381b6106d7295de73e7b7708c7e00d8de38ec2eee818eab175",
+        "ident":"org.mozilla.firefox",
+        "teamid":"43AQ936H96"
+      },
+      {
+        "exec_time":"2018-07-21T07:41:33.658000000Z",
+        "exec_pid":12270,
+        "path":"/usr/libexec/xpcproxy",
+        "ident":"com.apple.xpc.proxy"
+      },
+      {
+        "exec_pid":1,
+        "path":"/sbin/launchd",
+        "ident":"com.apple.xpc.launchd"
+      }
+    ]
+  },
+  // The process who has accessed the object process.
+  // Same fields as eventcode 2 subject, see above.
+  "subject":{
+    "pid":25339,
+    "auid":-1,
+    "euid":0,
+    "euname":"root",
+    "egid":0,
+    "egname":"wheel",
+    "ruid":0,
+    "runame":"root",
+    "rgid":0,
+    "rgname":"wheel",
+    "sid":100000,
+    "dev":"/dev/console",
+    "fork_time":"2018-07-21T12:55:33.480000000Z",
+    "image":{
+      "exec_time":"2018-07-21T12:55:33.480000000Z",
+      "exec_pid":25339,
+      "path":"/bin/launchctl",
+      "ident":"com.apple.xpc.launchctl"
+    },
+    "ancestors":[
+      {
+        "exec_pid":75,
+        "path":"/Library/Little Snitch/Little Snitch Daemon.bundle/Contents/MacOS/Little Snitch Daemon",
+        "sha256":"e85eff9e8890f9a2b550afb0d1e6c40933f10e4b5ae62fcc9c2430212308856a",
+        "ident":"at.obdev.LittleSnitchDaemon",
+        "teamid":"MLZF7K7B5R"
+      },
+      {
+        "exec_pid":1,
+        "path":"/sbin/launchd",
+        "ident":"com.apple.xpc.launchd"
+      }
+    ]
+  }
+}
+```
 
 ### Eventcode 4: launchd-add
 
@@ -520,4 +618,6 @@ Logged when a process adds or modifies a Launch Agent or
 Launch Daemon plist file in the global or per-user launchd
 configuration directories.
 
+```JavaScript
 tbd
+```
