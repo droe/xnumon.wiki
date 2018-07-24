@@ -104,6 +104,10 @@ produced.  Correct interpretation of these numbers requires a good
 understanding of the relevant OS facility and agent source code.
 The event can also serve as an agent heartbeat.
 
+The more fatal of the events tracked by these metrics will also
+produce debug output on stderr if the `debug` configuration
+option is enabled.
+
 ```JavaScript
 {
   "version":5,
@@ -111,8 +115,15 @@ The event can also serve as an agent heartbeat.
   "eventcode":1,
   // metrics related to the main event loop in evtloop.c
   "evtloop":{
+    // Number of received audit events that had an unexpected
+    // event type, namely that we did not ask the kernel for.
     "aueunknown":5,
+    // Number of audit records that report a failed syscall
+    // and were therefore ignored.
     "failedsyscall":1381,
+    // Number of instances of specific audit(4) bugs already
+    // reported to Apple, and how many of those were fatal,
+    // i.e. could not be worked around.
     "radar38845422":240,
     "radar38845422_fatal":0,
     "radar38845784":0,
@@ -120,15 +131,31 @@ The event can also serve as an agent heartbeat.
     "radar39267328_fatal":0,
     "radar39623812":3066,
     "radar39623812_fatal":0,
+    // Number of audit events that were missing a required
+    // token, not including those resulting from audit(4)
+    // bugs already counted above.  These indicate unknown
+    // audit(4) bugs, wrong assumptions of xnumon, or
+    // non-backwards-compatible audit(4) changes (in order
+    // or likelyhood).
     "missingtoken":0,
     "oom":0
   },
   // procmon.c
   // metrics related to the process monitoring core
   "procmon":{
+    // Number of active processes currently active.
     "actprocs":266,
+    // Number of executable images currently active.
+    // Includes ancestors.
     "actexecimages":282,
+    // Number of times procmon had to reconstruct a process
+    // image by PID from the live system instead of using
+    // audit(4) events.  This can happen immediately after
+    // agent start or after a fork was missed for some other
+    // reason.
     "liveacq":0,
+    // Various different fatal event misses that could not
+    // be worked around.  See procmon.c for details.
     "miss":{
       "bypid":0,
       "forksubj":0,
@@ -142,55 +169,102 @@ The event can also serve as an agent heartbeat.
   // hackmon.c
   // metrics related to the interprocess hackery monitoring core
   "hackmon":{
+    // Number of interprocess hackery events received by hackmon.
     "recvd":18408,
+    // Number of interprocess hackery events actually processed
+    // by hackmon because they were relevant.
     "procd":3471,
     "oom":0
   },
   // filemon.c
   // metrics related to the file monitoring core
   "filemon":{
+    // Number of file events received by filemon.
     "recvd":504772,
+    // Number of file events actually processed by filemon
+    // because they were relevant.
     "procd":0,
+    // Number of launchd plists that could not be read because
+    // they already disappeared from disk again.
     "lpmiss":0,
     "oom":0
   },
   // kext/*.c
   // metrics related to the xnumon kernel extension
   "kext_cdevq":{
+    // Number of notifications waiting to be read by xnumon.
     "buckets":0,
+    // Number of processes currently executing or sleeping in the
+    // kext's KAuth handler.
     "visitors":0,
+    // Number of processes where xnumon failed to acknowledge the
+    // notification within the time limit.  These processes get
+    // released (deferred) although xnumon may not have acquired
+    // all the information as configured in kextlevel.
+    // The kext also reports this fact in the kernel message
+    // buffer (dmesg).
     "timeout":0,
+    // Number of processes which were released (deferred) after a
+    // fatal error was encountered in the KAuth handler.
     "error":0,
+    // Number of processes which were processed (deferred) by the
+    // KAuth handler.
     "defer":1773,
+    // Number of processes which were denied execve(2) by the
+    // KAuth handler because their path would have exceeded the
+    // maximum path length.
     "deny":0
   },
   // procmon.c
   // metrics related to the queue for kextlevel pre-acquired images
   "prep_queue":{
+    // Pre-acquired images currently in the queue.
     "buckets":0,
+    // Number of lookups into the queue by procmon code.
     "lookup":1751,
+    // Number of lookups that failed to find the pre-acquired image.
+    // A low number of misses is normal during agent start because
+    // the kext and auditpipe are not in sync yet.
     "miss":2,
+    // Number of queue items that were dropped after expiring.
+    // A low number of drops is normal during agent start because
+    // the kext and auditpipe are not in sync yet.
     "drop":10,
+    // Number of queue items that were skipped during lookups.
+    // Happens during misses and drops, and also when events are
+    // received from the kext and the auditpipe in different order.
     "bktskip":164
   },
   // XNU bsd/security/audit/audit_pipe.c
   // metrics related to the auditpipe(4) kernel facility
   "aupi_cdevq":{
+    // Queue buckets currently used.
     "buckets":0,
+    // Maximum queue size.
     "bucketmax":1024,
+    // Number of audit events inserted into auditpipe(2).
     "insert":594700,
+    // Number of read(2) calls on the auditpipe(2) device.
+    // Each read(2) call returns 1 or more events.
     "read":459185,
+    // Sometimes, the kernel likes to drop audit events without
+    // apparent reason despite the auditpipe(2) queue being empty;
+    // seems to happen more frequently when file related audit
+    // events are active.  Report to Apple if you see this happen.
     "drop":63
   },
   // work.c
   // metrics related to the work queue
   "work_queue":{
+    // Number of log events waiting to be postprocessed
     "buckets":0
   },
   // log.c
   // metrics related to the log queue
   "log_queue":{
+    // Number of log events waiting to be logged
     "buckets":0,
+    // Logged event count by eventcode
     "events":[
       1,
       23,
