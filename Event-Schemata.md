@@ -8,8 +8,15 @@ may or may not use the same schema.
 
 Some of the fields can be omitted, events can be suppressed;
 check the commented default configuration file for details.
-
 If in doubt, check the source code, especially `logevt.c`.
+
+Quick links:
+
+* [Eventcode 0: xnumon-ops](#eventcode-0-xnumon-ops)
+* [Eventcode 1: xnumon-stats](#eventcode-1-xnumon-stats)
+* [Eventcode 2: image-exec](#eventcode-2-image-exec)
+* [Eventcode 3: process-access](#eventcode-3-process-access)
+* [Eventcode 4: launchd-add](#eventcode-4-launchd-add)
 
 ### Structure common to all eventcodes
 
