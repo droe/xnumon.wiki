@@ -2,6 +2,8 @@ The following are all the log events currently produced by xnumon with
 all possible fields set.  For practical reasons, they are annotated using
 comments in JavaScript syntax.
 
+If in doubt, check the source code, especially `logevt.c`.
+
 ### Structure common to all eventcodes
 
 ```JavaScript
