@@ -20,6 +20,16 @@ comments in JavaScript syntax.
 
 ### Eventcode 0: xnumon-ops
 
+This event is produced whenever the agent status changes; currently
+that's on start and stop.  Automatic configuration reloading is
+implemented as full restart, producing a stop event with the old
+config and a start event with the new config.
+This event is meant for operational monitoring of agent status and
+configuration across the fleet.
+Except for crashed systems or crashed agents, you should see these
+events always in start and stop pairs bracketing the other events
+produced while the agent is running.
+
 ```JavaScript
 {
   "version":5,
@@ -84,16 +94,38 @@ comments in JavaScript syntax.
 
 ### Eventcode 1: xnumon-stats
 
+Logged in fixed intervals of `stats_interval` seconds and on agent
+shutdown to capture the full run time of the agent.
+The purpose of this event is to monitor various operational metrics
+on agent health, audit(4) health, kext health, lost events, queue
+and cache sizes, occurences and fatality of operating system bugs
+in audit(4) and similar issues affecting the quality of the logs
+produced.  Correct interpretation of these numbers requires a good
+understanding of the relevant OS facility and agent source code.
+The event can also serve as an agent heartbeat.
+
 tbd
 
 ### Eventcode 2: image-exec
+
+Logged when a process successfully replaces its executable image by
+calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
 
 tbd
 
 ### Eventcode 3: process-access
 
+Logged when a process successfully accesses another process by
+using the `task_for_pid` Mach API or the `ptrace(2)` syscall,
+regardless of whether the access results in code injection or
+other manipulation of the executable state, or not.
+
 tbd
 
 ### Eventcode 4: launchd-add
+
+Logged when a process adds or modifies a Launch Agent or
+Launch Daemon plist file in the global or per-user launchd
+configuration directories.
 
 tbd
