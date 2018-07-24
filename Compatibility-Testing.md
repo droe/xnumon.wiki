@@ -1,4 +1,4 @@
-Some initial notes on compatibility testing of xnumon with kernel extension with other security solutions, especially those involving kernel extensions.  Please share your test results by opening a [new issue](https://github.com/droe/xnumon/issues/new) or dropping me an [e-mail](mailto:daniel@roe.ch)!
+Due to the lack of a kext signing certificate (see [issue #6](https://github.com/droe/xnumon/issues/6)), testing the kext in a larger variety of real-world setups has not been a priority.  This page is an attempt to collect information on what compatibility testing has already been done.  In particular, testing xnumon with kernel extension alongside with other security solutions, especially those involving kernel extensions.  Please share your test results by opening a [new issue](https://github.com/droe/xnumon/issues/new) or dropping me an [e-mail](mailto:daniel@roe.ch)!
 
 ### xnumon 0.1.5 with kext
 
