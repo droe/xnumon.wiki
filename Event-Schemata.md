@@ -6,9 +6,8 @@ The structure of logged events is the same for all currently implemented
 log formats (`json`, `json-seq`, `yaml`).  Logs produced by raw log drivers
 may or may not use the same schema.
 
-Some of the fields can be omitted, events can be suppressed;
+Fields can be omitted, events can be suppressed, hashes can be selected;
 check the commented default configuration file for details.
-If in doubt, check the source code, especially `logevt.c`.
 
 Quick links:
 
