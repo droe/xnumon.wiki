@@ -3,7 +3,7 @@ Some initial notes on compatibility testing of xnumon with kernel extension with
 ### xnumon 0.1.5
 
 * Objective Development [Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2 (5175), on 10.11 El Capitan  
-  🍏 no known issues.
+  🍏 no known issues
 * Facebook [osquery](https://osquery.io/) 3.2.6 (without process auditing, without osquery kext), on 10.11 El Capitan  
   🍏 no known issues
 * [Splunk Enterprise](https://splunk.com/) 7.1.0, 7.1.2, on 10.11 El Capitan  
