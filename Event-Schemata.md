@@ -331,6 +331,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
   // Current working directory at the time of exec.
   "cwd":"/Users/jdoe/xnumon",
   // New image that is being executed by the subject.
+  // For shebang script execution, this is the interpreter executable.
   "image":{
     // Absolute path to the image file on disk.
     // This is the only field guaranteed to be present.
@@ -395,21 +396,54 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     // Field is only present when relevant (devid, trusted, generic).
     "certcn":"Developer ID Application: Daniel Roethlisberger (C9BFEG985N)"
   },
+  // For script execution, this is the script file containing the shebang.
+  // Has the same fields as image above, except no code signature.
+  // Only present for shebang-based script execution.
+  "script":{
+    "path":"/path/to/script.sh",
+    "mode":"0100755",
+    "uid":501,
+    "uname":"daniel",
+    "gid":20,
+    "gname":"staff",
+    "size":31337,
+    "mtime":"2018-07-24T12:28:07.000000000Z",
+    "ctime":"2018-07-24T12:28:07.000000000Z",
+    "btime":"2018-07-24T12:28:04.000000000Z",
+    "md5":"d41d8cd98f00b204e9800998ecf8427e",
+    "sha1":"da39a3ee5e6b4b0d3255bfef95601890afd80709",
+    "sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
   // Subject process that is executing a new executable image.
   "subject":{
+    // Present if this process was reconstructed by querying the kernel by PID
+    // instead of tracking fork and exec.  The field is absent if false.
+    "reconstructed":true,
+    // Process ID.
+    // Note that these are not unique per system and can repeat after a while.
     "pid":87266,
+    // Audit user ID and resolved user name as reported by audit(4).
     "auid":501,
     "auname":"jdoe",
+    // Effective user ID and resolved effective user name.
     "euid":501,
     "euname":"jdoe",
+    // Effective group ID and resolved effective group name.
     "egid":20,
     "egname":"staff",
+    // Real user ID and resolved real user name.
     "ruid":501,
     "runame":"jdoe",
+    // Real group ID and resolved real group name.
     "rgid":20,
     "rgname":"staff",
+    // SID reported by audit(4).
     "sid":100007,
+    // Timestamp when the process was created by its parent.
+    // Absent if unknown.
     "fork_time":"2018-07-24T12:35:48.549000000Z",
+    // Executable image active in the process at the time it called exec.
+    // In other words, the direct ancestor image of the image being execed.
     "image":{
       // Timestamp the current executable image was activated.
       // Absent if the last exec was not actually seen, such as when the
@@ -417,7 +451,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
       "exec_time":"2018-07-24T09:39:36.791000000Z",
       // The pid at the time of executing this image.
       "exec_pid":84105,
-      // The following are a reduced set of fields for images, see the
+      // The following are the reduced set of image fields, see the
       // above description of the image object for documentation.
       "path":"/bin/zsh",
       "md5":"52d52aa8579eaef58addc0757f9c97d9",
@@ -425,6 +459,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
       "sha256":"72508fe3cef985ca91b766727c4d9a6374f216a8b69a13ce41677f2e0400eacd",
       "ident":"com.apple.zsh",
       "teamid":"59GAB85EFG",
+      // Script object shown for completeness, only present for script execs.
       "script":{
         "path":"/path/to/script.sh",
         "md5":"d41d8cd98f00b204e9800998ecf8427e",
@@ -432,12 +467,20 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
         "sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
       }
     },
+    // All the previous image executions that led to the current process image,
+    // tracked across fork and exec, all the way back to launchd (pid 1).
+    // The full ancestry is therefore: image -> subject.image -> subject.ancestors.
+    // For processes that were already running when xnumon launched, this is
+    // based on the ppid.
+    // Each has the same fields as subject.image, see the documentation above.
     "ancestors":[
       {
         "exec_time":"2018-07-24T09:39:36.758000000Z",
         "exec_pid":84105,
         "path":"/bin/bash",
-        "ident":"com.apple.bash"
+        "ident":"com.apple.bash",
+        // Reduced script objects are also shown for ancestors.
+        "script":{...}
       },
       {
         "exec_time":"2018-07-24T09:39:36.637000000Z",
@@ -446,6 +489,8 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
         "ident":"com.apple.login"
       },
       {
+        // This process was already running when xnumon started, so no exec_time
+        // and potentially missing execs from this point on.
         "exec_pid":76175,
         "path":"/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
         "ident":"com.apple.Terminal"
