@@ -1,6 +1,6 @@
 Some initial notes on compatibility testing of xnumon with kernel extension with other security solutions, especially those involving kernel extensions.  Please share your test results by opening a [new issue](https://github.com/droe/xnumon/issues/new) or dropping me an [e-mail](mailto:daniel@roe.ch)!
 
-### xnumon 0.1.5
+### xnumon 0.1.5 with kext
 
 * Objective Development [Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2 (5175), on 10.11 El Capitan  
   🍏 no known issues
