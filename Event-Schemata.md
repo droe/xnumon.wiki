@@ -39,8 +39,8 @@ produced while the agent is running.
   // "stop":  Agent stopped.
   "op":"start",
   "build":{
-    // Version of xnumon, composed of last release version, number of
-    // commits since last release, and commit ID.
+    // Version of xnumon; if not a release, includes number of
+    // commits since last release and commit ID.
     "version":"0.1.5-3-g71dfc7a",
     // Build date.
     "date":"2018-07-24",
