@@ -86,8 +86,8 @@ produced while the agent is running.
     "logfile":"/var/log/xnumon.log",
     "limit_nofile":8192,
     "suppress_image_exec_at_start":true,
-    "suppress_image_exec_by_ident":3,
-    "suppress_image_exec_by_path":1,
+    "suppress_image_exec_by_ident":3,      // only counts for suppressions,
+    "suppress_image_exec_by_path":1,       // since they can be large lists
     "suppress_image_exec_by_ancestor_ident":0,
     "suppress_image_exec_by_ancestor_path":1,
     "suppress_process_access_by_subject_ident":4,
