@@ -464,6 +464,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
       "md5":"52d52aa8579eaef58addc0757f9c97d9",
       "sha1":"7e2e42198ad292d0a0c5cd765eb17f108c3c49b2",
       "sha256":"72508fe3cef985ca91b766727c4d9a6374f216a8b69a13ce41677f2e0400eacd",
+      // Ident and teamid only present here if the signature was good.
       "ident":"com.apple.zsh",
       "teamid":"59GAB85EFG",
       // Script object shown for completeness, only present for script execs.
