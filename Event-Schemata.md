@@ -411,10 +411,26 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     "sid":100007,
     "fork_time":"2018-07-24T12:35:48.549000000Z",
     "image":{
+      // Timestamp the current executable image was activated.
+      // Absent if the last exec was not actually seen, such as when the
+      // process was reconstructed by PID from the live system.
       "exec_time":"2018-07-24T09:39:36.791000000Z",
+      // The pid at the time of executing this image.
       "exec_pid":84105,
+      // The following are a reduced set of fields for images, see the
+      // above description of the image object for documentation.
       "path":"/bin/zsh",
-      "ident":"com.apple.zsh"
+      "md5":"52d52aa8579eaef58addc0757f9c97d9",
+      "sha1":"7e2e42198ad292d0a0c5cd765eb17f108c3c49b2",
+      "sha256":"72508fe3cef985ca91b766727c4d9a6374f216a8b69a13ce41677f2e0400eacd",
+      "ident":"com.apple.zsh",
+      "teamid":"59GAB85EFG",
+      "script":{
+        "path":"/path/to/script.sh",
+        "md5":"d41d8cd98f00b204e9800998ecf8427e",
+        "sha1":"da39a3ee5e6b4b0d3255bfef95601890afd80709",
+        "sha256":"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
     },
     "ancestors":[
       {
