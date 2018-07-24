@@ -104,7 +104,137 @@ produced.  Correct interpretation of these numbers requires a good
 understanding of the relevant OS facility and agent source code.
 The event can also serve as an agent heartbeat.
 
-tbd
+```JavaScript
+{
+  "version":5,
+  "time":"2018-07-24T11:09:49.858115000Z",
+  "eventcode":1,
+  // metrics related to the main event loop in evtloop.c
+  "evtloop":{
+    "aueunknown":5,
+    "failedsyscall":1381,
+    "radar38845422":240,
+    "radar38845422_fatal":0,
+    "radar38845784":0,
+    "radar39267328":18217,
+    "radar39267328_fatal":0,
+    "radar39623812":3066,
+    "radar39623812_fatal":0,
+    "missingtoken":0,
+    "oom":0
+  },
+  // procmon.c
+  // metrics related to the process monitoring core
+  "procmon":{
+    "actprocs":266,
+    "actexecimages":282,
+    "liveacq":0,
+    "miss":{
+      "bypid":0,
+      "forksubj":0,
+      "execsubj":0,
+      "execinterp":0,
+      "chdirsubj":0,
+      "getcwd":0
+    },
+    "oom":0
+  },
+  // hackmon.c
+  // metrics related to the interprocess hackery monitoring core
+  "hackmon":{
+    "recvd":18408,
+    "procd":3471,
+    "oom":0
+  },
+  // filemon.c
+  // metrics related to the file monitoring core
+  "filemon":{
+    "recvd":504772,
+    "procd":0,
+    "lpmiss":0,
+    "oom":0
+  },
+  // kext/*.c
+  // metrics related to the xnumon kernel extension
+  "kext_cdevq":{
+    "buckets":0,
+    "visitors":0,
+    "timeout":0,
+    "error":0,
+    "defer":1773,
+    "deny":0
+  },
+  // procmon.c
+  // metrics related to the queue for kextlevel pre-acquired images
+  "prep_queue":{
+    "buckets":0,
+    "lookup":1751,
+    "miss":2,
+    "drop":10,
+    "bktskip":164
+  },
+  // XNU bsd/security/audit/audit_pipe.c
+  // metrics related to the auditpipe(4) kernel facility
+  "aupi_cdevq":{
+    "buckets":0,
+    "bucketmax":1024,
+    "insert":594700,
+    "read":459185,
+    "drop":63
+  },
+  // work.c
+  // metrics related to the work queue
+  "work_queue":{
+    "buckets":0
+  },
+  // log.c
+  // metrics related to the log queue
+  "log_queue":{
+    "buckets":0,
+    "events":[
+      1,
+      23,
+      335,
+      0,
+      0
+    ],
+    "errors":0
+  },
+  // cachehash.c
+  // metrics related to the cache mapping file stat to hashes
+  "hash_cache":{
+    "buckets":308,
+    "bucketmax":12288,
+    "put":308,
+    "get":2037,
+    "hit":1729,
+    "miss":308,
+    "inv":0
+  },
+  // cachecsig.c
+  // metrics related to the cache mapping hashes to code signatures
+  "csig_cache":{
+    "buckets":296,
+    "bucketmax":12288,
+    "put":296,
+    "get":2015,
+    "hit":1719,
+    "miss":296,
+    "inv":0
+  },
+  // cacheldpl.c
+  // metrics related to the cache tracking known launchd plists
+  "ldpl_cache":{
+    "buckets":565,
+    "bucketmax":1536,
+    "put":565,
+    "get":0,
+    "hit":0,
+    "miss":0,
+    "inv":0
+  }
+}
+```
 
 ### Eventcode 2: image-exec
 
