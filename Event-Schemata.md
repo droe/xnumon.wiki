@@ -247,6 +247,7 @@ option is enabled.
     // Number of read(2) calls on the auditpipe(2) device.
     // Each read(2) call returns 1 or more events.
     "read":459185,
+    // Number of audit events dropped in-kernel during insertion.
     // Sometimes, the kernel likes to drop audit events without
     // apparent reason despite the auditpipe(2) queue being empty;
     // seems to happen more frequently when file related audit
