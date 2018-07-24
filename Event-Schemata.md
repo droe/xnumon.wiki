@@ -619,5 +619,62 @@ Launch Daemon plist file in the global or per-user launchd
 configuration directories.
 
 ```JavaScript
-tbd
+{
+  "version":5,
+  "time":"2018-07-23T14:46:24.324000000Z",
+  "eventcode":4,
+  // Information on the launchd plist file that was written.
+  "plist":{
+    // Absolute path to the plist file.
+    "path":"/Library/LaunchDaemons/com.citrix.ctxusbd.plist"
+  },
+  // Information on the program configured in the plist file.
+  "program":{
+    // Path to the program that will be launched by launchd.
+    // Always present and always an absolute path, regardless of
+    // whether the plist has a Program key or not.
+    "path":"/Library/Application Support/Citrix Receiver/ctxusbd",
+    // The contents of the ProgramArguments array in the plist,
+    // which is the argv that launchd will use to launch it.
+    // Absent if ProgramArguments is not used in the plist.
+    "argv":[
+      "ctxusbd"
+    ]
+  },
+  // Process that wrote the new or modified plist file.
+  // Same as eventcode 2 subject, see above.
+  "subject":{
+    "pid":64469,
+    "auid":-1,
+    "euid":0,
+    "euname":"root",
+    "egid":0,
+    "egname":"wheel",
+    "ruid":0,
+    "runame":"root",
+    "rgid":0,
+    "rgname":"wheel",
+    "sid":100000,
+    "dev":"/dev/console",
+    "fork_time":"2018-07-23T14:46:24.311000000Z",
+    "image":{
+      "exec_time":"2018-07-23T14:46:24.311000000Z",
+      "exec_pid":64469,
+      "path":"/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/shove",
+      "ident":"com.apple.shove"
+    },
+    "ancestors":[
+      {
+        "exec_pid":291,
+        "path":"/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/Resources/installd",
+        "ident":"com.apple.installd"
+      },
+      {
+        "exec_pid":1,
+        "path":"/sbin/launchd",
+        "ident":"com.apple.xpc.launchd"
+      }
+    ]
+  }
+}
 ```
