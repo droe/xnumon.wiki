@@ -454,7 +454,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     // Real group ID and resolved real group name.
     "rgid":20,
     "rgname":"staff",
-    // SID reported by audit(4).
+    // Audit session ID reported by audit(4).
     "sid":100007,
     // TTY device the process is associated with.
     // Absent if none or /dev/null.
