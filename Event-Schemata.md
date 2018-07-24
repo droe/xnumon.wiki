@@ -130,17 +130,18 @@ option is enabled.
   "version":5,
   "time":"2018-07-24T11:09:49.858115000Z",
   "eventcode":1,
-  // metrics related to the main event loop in evtloop.c
+  // evtloop.c
+  // Metrics related to the main event loop.
   "evtloop":{
     // Number of received audit events that had an unexpected
-    // event type, namely that we did not ask the kernel for.
+    // event type that the kernel was not asked to send.
     "aueunknown":5,
-    // Number of audit records that report a failed syscall
-    // and were therefore ignored.
+    // Number of audit records for failed syscalls that were
+    // never actually executed and therefore ignored.
     "failedsyscall":1381,
-    // Number of instances of specific audit(4) bugs already
-    // reported to Apple, and how many of those were fatal,
-    // i.e. could not be worked around.
+    // Number of instances of specific audit(4) bugs reported
+    // to Apple, and how many of those were fatal, i.e. could
+    // not successfully be worked around.
     "radar38845422":240,
     "radar38845422_fatal":0,
     "radar38845784":0,
@@ -158,7 +159,7 @@ option is enabled.
     "oom":0
   },
   // procmon.c
-  // metrics related to the process monitoring core
+  // Metrics related to the process monitoring core.
   "procmon":{
     // Number of active processes currently active.
     "actprocs":266,
@@ -184,7 +185,7 @@ option is enabled.
     "oom":0
   },
   // hackmon.c
-  // metrics related to the interprocess hackery monitoring core
+  // Metrics related to the interprocess hackery monitoring core.
   "hackmon":{
     // Number of interprocess hackery events received by hackmon.
     "recvd":18408,
@@ -194,7 +195,7 @@ option is enabled.
     "oom":0
   },
   // filemon.c
-  // metrics related to the file monitoring core
+  // Metrics related to the file monitoring core.
   "filemon":{
     // Number of file events received by filemon.
     "recvd":504772,
@@ -207,7 +208,7 @@ option is enabled.
     "oom":0
   },
   // kext/*.c
-  // metrics related to the xnumon kernel extension
+  // Metrics related to the xnumon kernel extension.
   "kext_cdevq":{
     // Number of notifications waiting to be read by xnumon.
     "buckets":0,
@@ -233,7 +234,7 @@ option is enabled.
     "deny":0
   },
   // procmon.c
-  // metrics related to the queue for kextlevel pre-acquired images
+  // Metrics related to the queue for kextlevel pre-acquired images.
   "prep_queue":{
     // Pre-acquired images currently in the queue.
     "buckets":0,
@@ -253,7 +254,7 @@ option is enabled.
     "bktskip":164
   },
   // XNU bsd/security/audit/audit_pipe.c
-  // metrics related to the auditpipe(4) kernel facility
+  // Metrics related to the auditpipe(4) kernel facility.
   "aupi_cdevq":{
     // Queue buckets currently used.
     "buckets":0,
@@ -272,13 +273,13 @@ option is enabled.
     "drop":63
   },
   // work.c
-  // metrics related to the work queue
+  // Metrics related to the work queue.
   "work_queue":{
     // Number of log events waiting to be postprocessed
     "buckets":0
   },
   // log.c
-  // metrics related to the log queue
+  // Metrics related to the log queue.
   "log_queue":{
     // Number of log events waiting to be logged
     "buckets":0,
@@ -293,7 +294,7 @@ option is enabled.
     "errors":0
   },
   // cachehash.c
-  // metrics related to the cache mapping file stat to hashes
+  // Metrics related to the cache mapping file stat to hashes.
   "hash_cache":{
     "buckets":308,
     "bucketmax":12288,
@@ -304,7 +305,7 @@ option is enabled.
     "inv":0
   },
   // cachecsig.c
-  // metrics related to the cache mapping hashes to code signatures
+  // Metrics related to the cache mapping hashes to code signatures.
   "csig_cache":{
     "buckets":296,
     "bucketmax":12288,
@@ -315,7 +316,7 @@ option is enabled.
     "inv":0
   },
   // cacheldpl.c
-  // metrics related to the cache tracking known launchd plists
+  // Metrics related to the cache tracking known launchd plists.
   "ldpl_cache":{
     "buckets":565,
     "bucketmax":1536,
