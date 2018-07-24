@@ -316,7 +316,133 @@ option is enabled.
 Logged when a process successfully replaces its executable image by
 calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
 
-tbd
+```JavaScript
+{
+  "version":5,
+  "time":"2018-07-24T12:35:48.582000000Z",
+  "eventcode":2,
+  // Arguments as seen by execve(2) or posix_spawn(2).
+  // argv[0] can be absolute or relative.
+  "argv":[
+    "./chkcs.signed",
+    "-v",
+    "/bin/sh"
+  ],
+  // Current working directory at the time of exec.
+  "cwd":"/Users/jdoe/xnumon",
+  // New image that is being executed by the subject.
+  "image":{
+    // Absolute path to the image file on disk.
+    // This is the only field guaranteed to be present.
+    "path":"/Users/jdoe/xnumon/chkcs.signed",
+    // File mode including type bits, in octal.
+    // Absent if file stat could not be acquired.
+    "mode":"0100755",
+    // File owner uid and resolved user name.
+    // Except for uid -1, the uid is always unsigned.
+    // Absent if file stat could not be acquired.
+    "uid":501,
+    "uname":"daniel",
+    // File group gid and resolved group name.
+    // Except for gid -1, the gid is always unsigned.
+    // Absent if file stat could not be acquired.
+    "gid":20,
+    "gname":"staff",
+    // File size.
+    // Absent if file stat could not be acquired.
+    "size":140128,
+    // File modification time, change time and birth time.
+    // Absent if file stat could not be acquired.
+    "mtime":"2018-07-24T12:28:07.000000000Z",
+    "ctime":"2018-07-24T12:28:07.000000000Z",
+    "btime":"2018-07-24T12:28:04.000000000Z",
+    // File hashes.
+    // Absent if hashes could not be acquired.
+    "md5":"59151c65075f96f9519fcadd35502593",
+    "sha1":"f54dfa8dad7cdf2de655babf8d5ede4e30ea62e2",
+    "sha256":"301da5e482f005f9726fc35e073b9154c2773031f3264f055c4b16d42d0db131",
+    // Code signature status, one of:
+    // "unsigned":  Executable does not carry a signature.
+    // "good":      Signature is good and anchored at a trusted root.
+    // "untrusted": Signature is present but not anchored at a trusted root.
+    // "bad":       Signature failed to validate.
+    // "error":     Error during signature validation.
+    // Absent if code signature could not be acquired.
+    "signature":"good",
+    // Code signature origin, present only if signature is "good", one of:
+    // "system":    Apple System, part of the OS or otherwise Apple proper.
+    // "appstore":  Mac App Store, third party code distributed by Apple.
+    // "devid":     Developer ID, third party code distributed directly.
+    // "generic":   Apple Generic, signed by Apple-issued certificate but
+    //              neither Apple proper, Mac App Store nor Developer ID.
+    //              You should not see this unless Apple changes their PKI
+    //              architecture.
+    // "trusted":   Trusted CA, third party code using non-Developer-ID
+    //              code signing certificate issued by a CA trusted by the
+    //              system's trust database for code signing.
+    // Field is absent if signature != good or absent.
+    "origin":"devid",
+    // CDHash that was signed.
+    // Field is absent if no CDHash was found.
+    "cdhash":"6c812f10263c71141583e581e1f9105a9b474e0f",
+    // Ident string embedded in the signature.
+    // Field is absent if no ident string was found.
+    "ident":"ch.roe.chkcs",
+    // Team ID embedded in the signature.
+    // Field is absent if no team ID was found.
+    "teamid":"C9BFEG985N",
+    // Certificate Common Name that produced the signature.
+    // Field is only present when relevant (devid, trusted, generic).
+    "certcn":"Developer ID Application: Daniel Roethlisberger (C9BFEG985N)"
+  },
+  // Subject process that is executing a new executable image.
+  "subject":{
+    "pid":87266,
+    "auid":501,
+    "auname":"jdoe",
+    "euid":501,
+    "euname":"jdoe",
+    "egid":20,
+    "egname":"staff",
+    "ruid":501,
+    "runame":"jdoe",
+    "rgid":20,
+    "rgname":"staff",
+    "sid":100007,
+    "fork_time":"2018-07-24T12:35:48.549000000Z",
+    "image":{
+      "exec_time":"2018-07-24T09:39:36.791000000Z",
+      "exec_pid":84105,
+      "path":"/bin/zsh",
+      "ident":"com.apple.zsh"
+    },
+    "ancestors":[
+      {
+        "exec_time":"2018-07-24T09:39:36.758000000Z",
+        "exec_pid":84105,
+        "path":"/bin/bash",
+        "ident":"com.apple.bash"
+      },
+      {
+        "exec_time":"2018-07-24T09:39:36.637000000Z",
+        "exec_pid":84104,
+        "path":"/usr/bin/login",
+        "ident":"com.apple.login"
+      },
+      {
+        "exec_pid":76175,
+        "path":"/Applications/Utilities/Terminal.app/Contents/MacOS/Terminal",
+        "ident":"com.apple.Terminal"
+      },
+      {
+        "exec_pid":1,
+        "path":"/sbin/launchd",
+        "ident":"com.apple.xpc.launchd"
+      }
+    ]
+  }
+}
+```
 
 ### Eventcode 3: process-access
 
