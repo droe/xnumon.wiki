@@ -2,9 +2,9 @@ The following are all the log events currently produced by xnumon with
 all possible fields set.  For practical reasons, they are annotated using
 comments in JavaScript syntax.
 
-The structure of logged events is the same for all currently implemented
-log formats (`json`, `json-seq`, `yaml`, `xml`).  Logs produced by raw
-mode log destination drivers may or may not use the same schema.
+The structure of logged events is the same for all regular log formats
+(`json`, `json-seq`, `yaml`, `xml`).  Logs produced by raw mode log
+destination drivers may or may not use the same schema.
 
 Fields can be omitted, events can be suppressed, hashes can be selected;
 check the commented default configuration file for details.
