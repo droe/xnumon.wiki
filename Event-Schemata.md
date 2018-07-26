@@ -25,14 +25,12 @@ Quick links:
 ```JavaScript
 {
   // Version of the event schema, equivalent to LOGEVT_VERSION in logevt.h.
-  // Incremented with every release that modifies the schema in any way,
-  // for any eventcode.
-  "version":5,
+  // Incremented with every release that modifies the schema of any event.
+  "version": 5,
   // Timestamp of the event (not the logging) in ISO 8601 with subseconds.
-  // Depending on agent workload, logging of the event may be delayed.
-  "time":"2018-07-23T22:11:32.132021000Z",
-  // One of the eventcodes below.
-  "eventcode":0,
+  "time": "2018-07-23T22:11:32.132021000Z",
+  // One of the eventcodes below indicating the type of event.
+  "eventcode": 0,
   // ... fields specific to the eventcode ...
 }
 ```
@@ -133,7 +131,7 @@ option is enabled.
   // Metrics related to the main event loop.
   "evtloop": {
     // Number of received audit events that had an unexpected
-    // event type that the kernel was not asked to send.
+    // event type that was not configured on the auditpipe(4).
     "aueunknown": 5,
     // Number of audit records for failed syscalls that were
     // never actually executed and therefore ignored.
