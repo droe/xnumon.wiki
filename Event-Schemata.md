@@ -8,7 +8,7 @@ destination drivers may or may not use the same schema.
 
 Fields can be omitted, events can be suppressed, hashes can be selected,
 name resolution can be configured; check the
-[default configuration](https://github.com/droe/xnumon/blob/develop/pkg/configuration.plist-default.in)
+[default configuration](https://github.com/droe/xnumon/blob/master/pkg/configuration.plist-default.in)
 for details how settings affect available fields and events.
 
 Quick links:
