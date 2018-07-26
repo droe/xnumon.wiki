@@ -1,6 +1,7 @@
-The following are all the log events currently produced by xnumon with at
-least one instance of each object type with all possible fields set,
-annotated with JavaScript syntax comments.
+The following are all the log events currently produced by the latest
+xnumon release (`master` branch) with at least one instance of each
+object type with all possible fields set, annotated with JavaScript
+syntax comments.
 
 The structure of logged events is the same for all regular log formats
 (`json`, `json-seq`, `yaml`, `xml`).  Logs produced by raw mode log
