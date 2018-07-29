@@ -26,7 +26,7 @@ Quick links:
 {
   // Version of the event schema, equivalent to LOGEVT_VERSION in logevt.h.
   // Incremented with every release that modifies the schema of any event.
-  "version": 5,
+  "version": 6,
   // Timestamp of the event (not the logging) in ISO 8601 with subseconds.
   "time": "2018-07-23T22:11:32.132021000Z",
   // One of the eventcodes below indicating the type of event.
@@ -49,7 +49,7 @@ produced while the agent is running.
 
 ```JavaScript
 {
-  "version": 5,
+  "version": 6,
   "time": "2018-07-23T22:11:32.132021000Z",
   "eventcode": 0,
   // "start": Agent started.
@@ -75,12 +75,14 @@ produced while the agent is running.
     "kextlevel": "hash",   // kextlevel will be "none" if kext failed to load
     "hashes": "sha256",
     "codesign": true,
+    "envlevel": "dyld",
     "resolve_users_groups": true,
     "omit_mode": false,
     "omit_size": false,
     "omit_mtime": false,
     "omit_ctime": false,
     "omit_btime": false,
+    "omit_sid": false,
     "omit_groups": false,
     "omit_apple_hashes": true,
     "ancestors": "unlimited",
@@ -124,12 +126,18 @@ option is enabled.
 
 ```JavaScript
 {
-  "version": 5,
+  "version": 6,
   "time": "2018-07-24T11:09:49.858115000Z",
   "eventcode": 1,
   // evtloop.c
   // Metrics related to the main event loop.
   "evtloop": {
+    // Number of times the global audit policy was clobbered
+    // by another process, most likely auditd.  If this is
+    // greater than zero, make sure that all the required policy
+    // flags are set in /etc/security/audit_control, namely
+    // "argv" and depending on xnumon envlevel, also "arge".
+    "aupclobber": 1,
     // Number of received audit events that had an unexpected
     // event type that was not configured on the auditpipe(4).
     "aueunknown": 5,
@@ -333,7 +341,7 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
 
 ```JavaScript
 {
-  "version": 5,
+  "version": 6,
   "time": "2018-07-24T12:35:48.582000000Z",
   "eventcode": 2,
   // Arguments as seen by execve(2) or posix_spawn(2).
@@ -342,6 +350,16 @@ calling one of the `execve(2)` family or `posix_spawn(2)` syscalls.
     "./chkcs.signed",
     "-v",
     "/bin/sh"
+  ],
+  // Environment variables as seen by execve(2) or posix_spawn(2).
+  // Presence depends on envlevel.  If no variables match `DYLD_*`
+  // in envlevel=dyld, then "env" is absent.  Also, if the global
+  // audit policy flag "arge" gets clobbered by an incorrectly
+  // configured auditd, the "env" field will be absent until xnumon
+  // has detected and fixed the clobbered audit policy.
+  "env": [
+    "DYLD_LIBRARY_PATH=/foo/bar",
+    "DYLD_INSERT_LIBRARIES=/foo/bar/baz.dylib"
   ],
   // Current working directory at the time of exec.
   "cwd": "/Users/jdoe/xnumon",
@@ -536,7 +554,7 @@ other manipulation of the executable state, or not.
 
 ```JavaScript
 {
-  "version": 5,
+  "version": 6,
   "time": "2018-07-21T12:55:33.482000000Z",
   "eventcode": 3,
   // Method of interprocess access: "task_for_pid" or "ptrace"
@@ -635,7 +653,7 @@ configuration directories.
 
 ```JavaScript
 {
-  "version": 5,
+  "version": 6,
   "time": "2018-07-23T14:46:24.324000000Z",
   "eventcode": 4,
   // Information on the launchd plist file that was written.
