@@ -3,7 +3,7 @@ xnumon is a monitoring agent that produces system activity logs intended to be s
 ### Documentation
 
 * [[Event Schemata]]
-* Configuration
+* [[Configuration]]
 * Operation
 * Deployment
 * Monitoring
