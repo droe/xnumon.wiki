@@ -4,7 +4,7 @@ Due to the lack of a kext signing certificate ([issue #6](https://github.com/dro
 
 * Objective Development [Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2 (5175), on 10.11 El Capitan  
   🍏 no known issues
-* Facebook [osquery](https://osquery.io/) 3.2.6 (without process auditing, without osquery kext), on 10.11 El Capitan  
+* Facebook [osquery](https://osquery.io/) 3.2.6 (w/o process auditing, osquery kext), on 10.11 El Capitan  
   🍏 no known issues
 * [Splunk Enterprise](https://splunk.com/) 7.1.0, 7.1.2, on 10.11 El Capitan  
   🍏 no known issues
