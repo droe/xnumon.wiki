@@ -1,6 +1,6 @@
 Due to the lack of a kext signing certificate ([issue #6](https://github.com/droe/xnumon/issues/6)), testing the kext in a larger variety of real-world setups has not been a priority yet.  This page is an attempt to collect information on what compatibility testing has already been done.  In particular, testing xnumon with kernel extension alongside with other security solutions, especially those involving kernel extensions.  Please share your test results by opening a [new issue](https://github.com/droe/xnumon/issues/new) or dropping me an [e-mail](mailto:daniel@roe.ch)!
 
-### xnumon 0.1.5 with kext
+### xnumon 0.1.6 with kext
 
 * Objective Development [Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2 (5175), on 10.11 El Capitan  
   🍏 no known issues
