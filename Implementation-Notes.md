@@ -1,6 +1,6 @@
 ### Shebang handling
 
-Consider a script file with the shebang magic bytes `#!`:
+Consider a script file `hello.sh`:
 
 ```sh
 #!/bin/sh
