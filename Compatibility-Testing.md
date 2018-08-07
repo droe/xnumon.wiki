@@ -6,7 +6,7 @@ Due to the lack of a kext signing certificate ([issue #6](https://github.com/dro
   🍏 no known issues
 * [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2 (5175), on 10.11 El Capitan  
   🍏 no known issues
-* [Google GRR](https://github.com/google/grr) 3.2.1.1, 3.1.0.2, on 10.11 El Capitan, 10.12 Sierra  
+* [Google GRR Rapid Response](https://github.com/google/grr) 3.2.1.1, 3.1.0.2, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
 * [Facebook osquery](https://osquery.io/) 3.2.6 (w/o process auditing, osquery kext), on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
