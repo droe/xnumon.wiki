@@ -2,13 +2,13 @@ Due to the lack of a kext signing certificate ([issue #6](https://github.com/dro
 
 ### xnumon 0.1.6 with kext version 0.1.0
 
-* [McAfee Endpoint Security for Mac](https://www.mcafee.com/enterprise/en-in/products/endpoint-security-for-mac.html) 10.2.3 (3096), on 10.12 Sierra  
+* [McAfee Endpoint Security for Mac](https://www.mcafee.com/enterprise/en-in/products/endpoint-security-for-mac.html) 10.2.3, on 10.12 Sierra  
   🍏 no known issues
-* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2 (5175), on 10.11 El Capitan  
+* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2, 4.1.3, on 10.11 El Capitan  
   🍏 no known issues
-* [Google GRR Rapid Response](https://github.com/google/grr) 3.2.1.1, 3.1.0.2, on 10.11 El Capitan, 10.12 Sierra  
+* [Google GRR Rapid Response](https://github.com/google/grr) 3.1.0.2, 3.2.1.1, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
-* [Facebook osquery](https://osquery.io/) 3.2.6 (w/o process auditing, osquery kext), on 10.11 El Capitan, 10.12 Sierra  
+* [Facebook osquery](https://osquery.io/) 3.2.6 (w/o osquery kext), on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
 * [Splunk Enterprise](https://splunk.com/) 7.1.0, 7.1.2, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
