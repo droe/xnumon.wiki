@@ -1,3 +1,11 @@
+Quick links:
+
+* [Script shebang and interpreter handling](#script-shebang-and-interpreter-handling)
+* [Reparenting (ppid at exec != pid at fork)](#reparenting-ppid-at-exec--pid-at-fork)
+* [Short-living executable images on disk](#short-living-executable-images-on-disk)
+
+---
+
 ### Script shebang and interpreter handling
 
 Consider a script file `hello.sh`:
@@ -16,6 +24,8 @@ Running `sh ./hello.sh` will lead to a `execve("/bin/sh")` syscall, while runnin
 | xnumon |
 |:---|
 | For consistency, xnumon always shows the actually loaded Mach-O executable as `image` object in image exec events, subject image and ancestry, in this case the interpreter `/bin/sh`.  For script executions, where the kernel gets to see the script in the syscall and loads the interpreter from the shebang, xnumon will additionally show the script file as `script` object in image exec events, subject image and ancestry. |
+
+---
 
 ### Reparenting (ppid at exec != pid at fork)
 
@@ -45,6 +55,8 @@ The reason for this is reparenting.  The parent exits before the child calls exe
 | xnumon |
 |:---|
 | In order to provide accurate executable image relationship information, xnumon therefore tracks `fork(2)` and `exec(2)` syscalls and only resorts to using the ppid for processes whose exec was missed or happened before xnumon started.  Process information acquired from the live system is marked in image exec events with a `"reconstructed": true` field. |
+
+---
 
 ### Short-living executable images on disk
 
