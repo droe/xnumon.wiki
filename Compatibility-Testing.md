@@ -4,7 +4,7 @@ Due to the lack of a kext signing certificate ([issue #6](https://github.com/dro
 
 * [McAfee Endpoint Security for Mac](https://www.mcafee.com/enterprise/en-in/products/endpoint-security-for-mac.html) 10.2.3, on 10.12 Sierra  
   🍏 no known issues
-* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2, 4.1.3, on 10.11 El Capitan  
+* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.2, 4.1.3, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
 * [Google GRR Rapid Response](https://github.com/google/grr) 3.1.0.2, 3.2.1.1, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
@@ -12,7 +12,7 @@ Due to the lack of a kext signing certificate ([issue #6](https://github.com/dro
   🍏 no known issues
 * [Splunk Enterprise](https://splunk.com/) 7.1.0, 7.1.2, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
-* [Objective-See BlockBlock](https://objective-see.com/products/blockblock.html) 0.9.9.1, 0.9.9.3, on 10.11 El Capitan  
+* [Objective-See BlockBlock](https://objective-see.com/products/blockblock.html) 0.9.9.1, 0.9.9.3, on 10.11 El Capitan, 10.12 Sierra  
   🍏 no known issues
 
 In addition, the kext has been successfully tested with many regular (i.e. no kernel code) browsers, office applications, photo/audio/video editing, cloud sync, gaming etc. on 10.11, 10.12, 10.13 and 10.14 without any issues.
