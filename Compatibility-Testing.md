@@ -1,7 +1,7 @@
 With the release of 0.1.7 containing a signed kext, testing the kext in a larger variety of real-world setups has become a priority.  In particular, testing xnumon with kernel extension alongside with other security solutions, especially those involving kernel extensions.  Please share your test results by opening a [new issue](https://github.com/droe/xnumon/issues/new) or dropping me an [e-mail](mailto:daniel@roe.ch) if you are worried about privacy.
 
 ### xnumon 0.1.7 with kext version 0.1.7
-* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.1.3, on 10.12 Sierra  
+* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.2, 4.1.3, on 10.12 Sierra  
   🍏 no known issues
 * [Facebook osquery](https://osquery.io/) 3.2.6 (w/o osquery kext), on 10.12 Sierra  
   🍏 no known issues
