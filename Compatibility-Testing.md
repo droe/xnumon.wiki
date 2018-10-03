@@ -5,7 +5,7 @@ With the release of 0.1.7 containing a signed kext, testing the kext in a larger
   🍏 no known issues
 * [Google GRR Rapid Response](https://github.com/google/grr) 3.2.1.1, on 10.12 Sierra  
   🍏 no known issues
-* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.2, 4.1.3, on 10.12 Sierra  
+* [Objective Development Little Snitch](https://www.obdev.at/LittleSnitch) 4.2.1, 4.2, 4.1.3, on 10.12 Sierra  
   🍏 no known issues
 * [Facebook osquery](https://osquery.io/) 3.2.6 (w/o osquery kext), on 10.12 Sierra  
   🍏 no known issues
