@@ -11,7 +11,7 @@ With the release of 0.1.7 containing a signed kext, testing the kext in a larger
   🍏 no known issues
 * [Splunk Enterprise](https://splunk.com/) 7.1.x, on 10.12 Sierra  
   🍏 no known issues
-* Microsoft Company Portal 1.11, on 10.12 Sierra
+* Microsoft Company Portal 1.11, on 10.12 Sierra  
   🍏 no known issues
 
 ### xnumon 0.1.6 with kext version 0.1.0 (unsigned)
